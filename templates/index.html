@@ -1155,7 +1155,12 @@
         await Promise.allSettled([advLoadStatus(), advLoadSessions()]);
       }
 
+      let refreshInProgress = false;
+
       async function refreshAll() {
+        if (refreshInProgress) return;
+        refreshInProgress = true;
+
         $("refreshBtn").disabled = true;
 
         try {
@@ -1168,6 +1173,7 @@
             showToast("Không tải được một số dữ liệu thống kê.");
           }
         } finally {
+          refreshInProgress = false;
           $("refreshBtn").disabled = false;
         }
       }
