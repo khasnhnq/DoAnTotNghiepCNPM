@@ -146,3 +146,10 @@ Giai thich nguong CNN:
 - Neu luu anh minh chung, can thong bao va co su dong y cua nguoi duoc ghi hinh; khong chia se anh khuon mat cong khai neu khong co muc dich va su cho phep phu hop.
 
 Neu gap loi khi cai dat/chay, kiem tra terminal Flask, duong dan tep mo hinh, webcam, requirements.txt va quyen truy cap camera cua Windows.
+
+
+## Technical Documentation
+
+See [DriveGuard AI Technical Guide](docs/TECHNICAL_GUIDE.md)
+for installation, architecture, API reference, testing,
+troubleshooting, privacy and system limitations.
