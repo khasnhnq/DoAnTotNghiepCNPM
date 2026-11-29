@@ -230,7 +230,7 @@
                     style="background: var(--primary)"
                   ></div>
                 </div>
-                <div class="metric-note">Ngưỡng tham khảo hiện tại: 0.21</div>
+                <div class="metric-note">Ngưỡng tham khảo hiện tại: <span id="dashboardEarThreshold">--</span></div>
               </div>
 
               <div class="metric">
@@ -246,7 +246,7 @@
                   ></div>
                 </div>
                 <div class="metric-note">
-                  Ngưỡng ngáp tham khảo hiện tại: 0.50
+                  Ngưỡng ngáp tham khảo hiện tại: <span id="dashboardMarThreshold">--</span>
                 </div>
               </div>
             </div>
@@ -1485,6 +1485,19 @@
             (d.ear == null ? "--" : Number(d.ear).toFixed(3)) +
             " / " +
             (d.mar == null ? "--" : Number(d.mar).toFixed(3));
+
+          const earThreshold = Number(d.ear_threshold);
+          const marThreshold = Number(d.mar_threshold);
+
+          $("dashboardEarThreshold").textContent =
+            d.ear_threshold != null && Number.isFinite(earThreshold)
+              ? earThreshold.toFixed(3)
+              : "--";
+
+          $("dashboardMarThreshold").textContent =
+            d.mar_threshold != null && Number.isFinite(marThreshold)
+              ? marThreshold.toFixed(2)
+              : "--";
 
           $("thresholdText").textContent =
             `EAR ${Number(d.ear_threshold || 0).toFixed(3)} · ` +
