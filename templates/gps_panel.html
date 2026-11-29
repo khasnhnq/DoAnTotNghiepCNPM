@@ -28,6 +28,14 @@
       </div>
       <button type="button" class="gps-text-btn" id="gpsZoomCurrentBtn" disabled>Về vị trí hiện tại</button>
     </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+      <span id="gpsMapStatus" role="status" aria-live="polite">
+        Waiting for map...
+      </span>
+      <button type="button" class="gps-text-btn" id="gpsMapRetryBtn" disabled>
+        Reload map
+      </button>
+    </div>
     <div id="gpsMap" role="application" aria-label="Bản đồ vị trí GPS"></div>
     <p class="gps-map-caption">Bản đồ sử dụng OpenStreetMap. Cần kết nối Internet để tải bản đồ.</p>
   </div>

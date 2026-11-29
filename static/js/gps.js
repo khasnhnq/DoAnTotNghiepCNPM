@@ -81,11 +81,51 @@
       scrollWheelZoom: true,
     }).setView([16, 106], 5);
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const tileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-    }).addTo(state.map);
+    });
+
+    const mapStatus = document.getElementById("gpsMapStatus");
+    const retryButton = document.getElementById("gpsMapRetryBtn");
+    let tileFailed = false;
+
+    function setMapStatus(message, failed = false) {
+      if (!mapStatus) return;
+      mapStatus.textContent = message;
+      mapStatus.style.color = failed ? "#f59e0b" : "";
+    }
+
+    tileLayer.on("loading", () => {
+      tileFailed = false;
+      setMapStatus("Loading map...");
+    });
+
+    tileLayer.on("tileerror", () => {
+      tileFailed = true;
+      setMapStatus("Map unavailable. Check connection and retry.", true);
+    });
+
+    tileLayer.on("load", () => {
+      if (!tileFailed) {
+        setMapStatus("Map loaded successfully.");
+      }
+    });
+
+    tileLayer.addTo(state.map);
+
+    if (retryButton) {
+      retryButton.disabled = false;
+
+      retryButton.addEventListener("click", () => {
+        tileFailed = false;
+        setMapStatus("Reloading map...");
+        state.map.invalidateSize();
+        tileLayer.redraw();
+      });
+    }
+
 
     state.eventLayer = L.layerGroup().addTo(state.map);
 
